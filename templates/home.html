@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="container"><div class="row align-items-center g-5">
+    <div class="col-lg-7">
+      <h1>Follow the trail to computer science.</h1>
+      <p class="lead">Structured lessons, hand-picked resources and a clear next step at every stage.</p>
+      <a class="btn btn-accent btn-lg me-2" href="{% url 'tracks' %}">Start learning</a>
+      <a class="btn btn-outline-light btn-lg" href="{% url 'resources' %}">Browse resources</a>
+      <p class="mt-4 mb-0">{{ topic_count }} lessons &middot; {{ resource_count }} resources</p>
+    </div>
+    <div class="col-lg-5">
+      <div class="code-card">
+        &gt;&gt;&gt; skills = []<br>&gt;&gt;&gt; for topic in trail:<br>...&nbsp;&nbsp;&nbsp;&nbsp;skills.append(topic)<br>&gt;&gt;&gt; print("Ready!")
+      </div>
+    </div>
+  </div></div>
+</section>
+<div class="container mt-5">
+  <h2 class="mb-4">Learning tracks</h2>
+  <div class="row g-4">
+    {% for c in categories %}
+    <div class="col-md-4"><a class="trail-card" href="{% url 'track' c.slug %}"><h3 class="h5">{{ c.name }}</h3><p class="mb-0 text-secondary">{{ c.description }}</p></a></div>
+    {% empty %}<p>No tracks yet. Run <code>python manage.py seed</code>.</p>{% endfor %}
+  </div>
+  <h2 class="mt-5 mb-4">New resources</h2>
+  <div class="row g-4">{% for r in latest %}{% include "resource_card.html" %}{% endfor %}</div>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+<div class="col-md-4">
+  <div class="trail-card">
+    <h3 class="h5"><a href="{{ r.url }}" target="_blank" rel="noopener noreferrer">{{ r.title }}</a></h3>
+    <p class="text-secondary">{{ r.description|truncatewords:20 }}</p>
+    {% for t in r.tags.all %}<a class="tag" href="{% url 'resources' %}?q={{ t.name|urlencode }}">{{ t.name }}</a>{% endfor %}
+  </div>
+</div>

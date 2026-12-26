@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h1 class="mb-0">Resources</h1>
+    <a class="btn btn-primary" href="{% url 'resource_add' %}">Share a resource</a>
+  </div>
+  <form class="input-group mb-4">
+    <input class="form-control" name="q" value="{{ query }}" placeholder="Search by title or tag">
+    <button class="btn btn-primary">Search</button>
+  </form>
+  <div class="row g-4">
+    {% for r in page %}{% include "resource_card.html" %}{% empty %}<p>Nothing found.</p>{% endfor %}
+  </div>
+  <div class="d-flex gap-2 mt-4">
+    {% if page.has_previous %}<a class="btn btn-outline-secondary" href="?q={{ query|urlencode }}&page={{ page.previous_page_number }}">Previous</a>{% endif %}
+    {% if page.has_next %}<a class="btn btn-outline-secondary" href="?q={{ query|urlencode }}&page={{ page.next_page_number }}">Next</a>{% endif %}
+  </div>
+</div>
+{% endblock %}
